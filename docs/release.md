@@ -1,5 +1,7 @@
 # CityFlow release checklist
 
+For the ready-made synthetic report follow [Open CityFlow](../powerbi/OPEN.md) instead of building a model manually. The following instructions cover the separate connected deployment.
+
 Use this order. Keep all records synthetic until governance approvals are recorded. The cloud pilot and a Windows installation have independent Docker volumes. Use the same published snapshot for all report comparisons.
 
 ## 1. Choose a host and start the pilot

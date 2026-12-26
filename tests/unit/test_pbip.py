@@ -88,3 +88,36 @@ def test_project_and_bindings():
                         item["name"] for item in table[kind.lower() + "s"]
                     ]
         assert len(boxes) >= 10
+
+
+def test_extracted_project(tmp_path):
+    from zipfile import ZipFile
+
+    with ZipFile(PROJECT.parent / "CityFlow-PBIP.zip") as archive:
+        assert archive.testzip() is None
+        for name in archive.namelist():
+            assert not name.startswith("/") and not any(
+                part.startswith(".") for part in name.split("/")
+            )
+            assert archive.read(name) == (PROJECT / name).read_bytes().replace(
+                b"\r\n", b"\n"
+            )
+        archive.extractall(tmp_path)
+    report = (
+        tmp_path / read(tmp_path / "CityFlow.pbip")["artifacts"][0]["report"]["path"]
+    )
+    model = (
+        report / read(report / "definition.pbir")["datasetReference"]["byPath"]["path"]
+    )
+    assert read(model / "model.bim")["model"] == MODEL
+    pages = report / "definition/pages"
+    names = read(pages / "pages.json")["pageOrder"]
+    assert [read(pages / name / "page.json")["displayName"] for name in names] == [
+        "Business performance",
+        "Operations",
+        "Customers",
+        "Geographic demand",
+    ]
+    for path in PROJECT.rglob("*"):
+        if path.is_file() and ".pbi" not in path.parts:
+            assert (tmp_path / path.relative_to(PROJECT)).is_file()

@@ -175,3 +175,4 @@ Notes:
 - Operations page added with quality trends, workforce and stock metrics, holds and longest-job detail. Schema, position and binding checks passed.
 - Customers page uses suppressed aggregates only, with separate cohort and risk snapshot controls. Verified group sizes and report bindings.
 - Geographic demand page includes hourly heatmap, service forecast and shared capacity. Zone bars stand in for unprovided pilot polygons.
+- All four PBIR pages packaged for Desktop. Microsoft Power Query parser accepted 18 M partitions. The archive contains the synthetic snapshot only. Desktop rendering, DAX execution and PBIX save remain unverified on Linux.

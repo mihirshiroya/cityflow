@@ -1,5 +1,7 @@
 # CityFlow
 
+[Open the four-page Power BI project](powerbi/OPEN.md) · [Download the portable ZIP](https://github.com/mihirshiroya/cityflow/raw/refs/heads/main/powerbi/CityFlow-PBIP.zip)
+
 [Windows setup, Power BI, alerts and release checklist](docs/release.md)
 
 Offline analytics for bike rides, grocery, pharmacy and courier requests in one pilot city.
