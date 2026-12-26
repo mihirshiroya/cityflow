@@ -10,4 +10,4 @@ models:
     core:
       +schema: core
     mart:
-      +schema: mart
+      +schema: "{{ env_var('CITYFLOW_MART', 'mart') }}"

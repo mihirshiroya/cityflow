@@ -1,3 +1,4 @@
+from datetime import timedelta
 import pandas as pd
 from cityflow.ml.decisions import snapshot
 
@@ -7,7 +8,7 @@ def test_labels():
     d = pd.DataFrame(
         dict(
             customer_id=["a", "a", "b", "c"],
-            finished=[t - pd.Timedelta(days=i) for i in [5, -30, 60, 61]],
+            finished=[t - timedelta(days=i) for i in [5, -30, 60, 61]],
             spend=[1, 2, 3, 4],
         )
     )

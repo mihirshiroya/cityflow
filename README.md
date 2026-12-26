@@ -31,7 +31,24 @@ The initializer creates a random local password once. Keep the ignored .env
 with its database volume. Changing the file alone cannot rotate an existing
 PostgreSQL password. Use docker compose stop to pause the database.
 
-The check runs pytest, dbt debug and the schema naming macro. Until warehouse
-models exist dbt warns about unused model paths. For manual dbt commands set
-DBT_PROFILES_DIR to dbt and export POSTGRES_PASSWORD from your local .env.
-Use synthetic data only. Do not commit secrets, datasets or trained models.
+The check runs pytest, dbt debug and the schema naming macro. For manual dbt commands set DBT_PROFILES_DIR to dbt and supply POSTGRES_PASSWORD securely.
+
+## Run the offline pilot
+
+After setup, run once from the checkout root with the virtual environment active.
+
+```sh
+python -m cityflow.run_pipeline
+docker compose exec -T postgres psql -v ON_ERROR_STOP=1 -U cityflow -f - < sql/check_access.sql
+```
+
+The first command seeds January–June 2025, validates events, builds and tests
+dbt tables, backtests models and publishes a synthetic snapshot. Expect a stale
+feed alert on this historical fixture. Use the pipeline for publication.
+Standalone dbt builds write directly to their target and are for isolated
+development only. To keep a foreground scheduler running use
+`python -m cityflow.run_pipeline --hourly`. Stop with Ctrl+C between runs.
+
+See [operations](docs/runbook.md), [model results](docs/model_evaluation.md)
+and the [Power BI model](powerbi/model.md). The Windows report and release
+approvals are tracked independently in [progress](docs/PROGRESS.md).

@@ -1,6 +1,7 @@
 """Point-in-time synthetic backtest. Models stay offline."""
 
 import numpy as np
+from datetime import timedelta
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from threadpoolctl import threadpool_limits
@@ -39,8 +40,8 @@ def fit(d, kind, cols, cutoff):
     d = d.assign(hour=t.dt.hour, weekday=t.dt.weekday)
     x = pd.get_dummies(d[cols + ["zone", "service", "hour", "weekday"]], dtype=float)
     y = d.label.astype(float)
-    tune = cutoff - pd.Timedelta(days=42)
-    test = cutoff - pd.Timedelta(days=21)
+    tune = cutoff - timedelta(days=42)
+    test = cutoff - timedelta(days=21)
     train = d.known.lt(tune)
     valid = d.h.ge(tune) & d.known.lt(test)
     hold = d.h.ge(test) & d.known.le(cutoff) & d.h.lt(cutoff)
@@ -164,9 +165,9 @@ def score(db, schema="mart"):
     demand = frame(db, f"select zone,service,h,jobs from {schema}.mart_zone_hour")
     if demand.jobs.isna().any():
         raise ValueError("missing demand feed")
-    cutoff = demand.h.max() + pd.Timedelta(hours=1)
-    future = demand[demand.h >= cutoff - pd.Timedelta(days=1)].copy()
-    future.h += pd.Timedelta(days=1)
+    cutoff = demand.h.max() + timedelta(hours=1)
+    future = demand[demand.h >= cutoff - timedelta(days=1)].copy()
+    future.h += timedelta(days=1)
     future.jobs = np.nan
     d = (
         demand_features(pd.concat([demand, future], ignore_index=True))
@@ -174,7 +175,7 @@ def score(db, schema="mart"):
         .copy()
     )
     d["label"] = d.jobs
-    d["known"] = d.h + pd.Timedelta(hours=1)
+    d["known"] = d.h + timedelta(hours=1)
     d["entity"] = d.zone + "-" + d.service
     report = [
         "# Synthetic backtest",

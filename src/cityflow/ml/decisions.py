@@ -1,5 +1,6 @@
 from decimal import Decimal as D
 import math
+from datetime import timedelta
 import pandas as pd
 import networkx as nx
 from sklearn.linear_model import LogisticRegression
@@ -30,8 +31,8 @@ def capacity(work, roster):
 
 
 def snapshot(d, t):
-    past = d[(d.finished <= t) & (d.finished >= (t - pd.Timedelta(days=60)))]
-    future = d[(d.finished > t) & (d.finished <= t + pd.Timedelta(days=30))]
+    past = d[(d.finished <= t) & (d.finished >= (t - timedelta(days=60)))]
+    future = d[(d.finished > t) & (d.finished <= t + timedelta(days=30))]
     out = past.groupby("customer_id").agg(
         last=("finished", "max"), frequency=("finished", "size"), spend=("spend", "sum")
     )
@@ -46,7 +47,7 @@ def risk(db, schema, cutoff):
         f"select customer_id,finished,net_revenue spend from {schema}.mart_request where status='completed'",
     )
     train, valid, test, current = [
-        snapshot(d, cutoff - pd.Timedelta(days=i)) for i in [90, 60, 30, 0]
+        snapshot(d, cutoff - timedelta(days=i)) for i in [90, 60, 30, 0]
     ]
     cols = ["recency", "frequency", "spend"]
 
@@ -74,7 +75,7 @@ def risk(db, schema, cutoff):
     out = current.assign(
         entity=current.index,
         origin=cutoff,
-        h=cutoff + pd.Timedelta(days=30),
+        h=cutoff + timedelta(days=30),
         zone=None,
         service=None,
         value=(
@@ -113,7 +114,7 @@ def decisions(db, schema="mart"):
     roster = frame(
         db,
         "select distinct rider_id,zone,h,eligible from core.rider_hour where state!='offline' and h>=%s and h<%s",
-        (cutoff - pd.Timedelta(days=1), cutoff),
+        (cutoff - timedelta(days=1), cutoff),
     )
     db.execute(
         f"""create table {schema}.staffing(zone text,target timestamptz,cutoff timestamptz,needed int,scheduled int,gap int,is_synthetic boolean default true)"""
@@ -122,7 +123,7 @@ def decisions(db, schema="mart"):
         f"""create table {schema}.price_scenario(zone text,target timestamptz,version text,price numeric(12,2),flag boolean,cancellation numeric,expected_contribution numeric(12,2),is_synthetic boolean default true)"""
     )
     for (zone, h), group in forecast.groupby(["zone", "target"]):
-        staff = roster[(roster.zone == zone) & (roster.h == h - pd.Timedelta(days=1))]
+        staff = roster[(roster.zone == zone) & (roster.h == h - timedelta(days=1))]
         work = {r.service: r.value * 20 for r in group.itertuples()}
         needed, gap = capacity(work, staff.eligible)
         db.execute(
@@ -137,7 +138,7 @@ def decisions(db, schema="mart"):
             gap > 0,
             len(staff),
             pd.Timestamp.now(tz="UTC") - cutoff
-            > pd.Timedelta(hours=load_settings().stale_hours),
+            > timedelta(hours=load_settings().stale_hours),
         )
         for rate in map(D, ["0", ".1", ".2"]):
             db.execute(

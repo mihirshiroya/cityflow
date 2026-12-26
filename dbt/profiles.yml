@@ -4,7 +4,7 @@ cityflow:
     dev:
       type: postgres
       host: 127.0.0.1
-      port: 5432
+      port: "{{ env_var('CITYFLOW_PORT', '5432') | int }}"
       user: cityflow
       password: "{{ env_var('POSTGRES_PASSWORD') }}"
       dbname: cityflow

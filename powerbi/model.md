@@ -1,5 +1,7 @@
 # Desktop import model
 
+For general viewers use GetMart("public_requests") renamed to mart_request and only tables granted to cityflow_report. Use risk_groups for risk counts. The detailed import below is for authorized model authors only.
+
 Create text parameters Server and Database for the PostgreSQL endpoint and
 cityflow database. Use a read-only reporting login. Paste connection.pq into
 a blank query called GetMart. Invoke GetMart("mart_request") and repeat for
@@ -27,3 +29,10 @@ Filter Access by [UPN] = USERPRINCIPALNAME() and City by
 CONTAINS(Access, Access[UPN], USERPRINCIPALNAME(), Access[city], City[city]).
 No mapping grants no rows. Distribute through Viewer only, without Build or
 reshare rights. Save CityFlow.pbix in the controlled Windows workspace.
+
+For the restricted aggregate-only page, import customer_groups and risk_groups.
+Use metric = retention for the cohort matrix, repeat for the mature cohort
+chart and overlap for the service combination bars. Divide the summed customer
+count by the summed denominator within a single metric and week. Disable
+matrix totals across weeks and combinations. This pilot exposes monthly
+cohorts at city level only. Do not imply zone or service filters apply there.

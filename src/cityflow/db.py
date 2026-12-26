@@ -12,7 +12,7 @@ def connect():
         host="127.0.0.1",
         dbname="cityflow",
         user="cityflow",
-        port=5432,
+        port=int(os.getenv("CITYFLOW_PORT", "5432")),
         password=os.environ["POSTGRES_PASSWORD"],
         options="-c timezone=UTC",
         connect_timeout=5,
