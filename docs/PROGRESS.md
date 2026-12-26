@@ -48,16 +48,16 @@ Notes:
 
 
 ## Step 5: Ingestion, deduplication, replay
-- [ ] Immutable batch loading
-- [ ] Replay window and deduplication
+- [x] Immutable batch loading
+- [x] Replay window and deduplication
 
 
 
 
-- [ ] Exception handling
-- [ ] Checkpoint only advances on success
-- [ ] Step 5 complete
-Evidence (date, commit, command, result):
+- [x] Exception handling
+- [x] Checkpoint only advances on success
+- [x] Step 5 complete
+Evidence (2026-12-26, step 05) — pytest passed. Replay, conflicting IDs, invalid envelopes and forced rollback passed.
 Notes:
 
 
