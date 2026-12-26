@@ -1,5 +1,7 @@
 # CityFlow
 
+[Windows setup, Power BI, alerts and release checklist](docs/release.md)
+
 Offline analytics for bike rides, grocery, pharmacy and courier requests in one pilot city.
 See [progress](docs/PROGRESS.md) for verified capabilities and outstanding reviews.
 

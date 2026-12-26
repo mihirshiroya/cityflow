@@ -159,7 +159,7 @@ Notes:
 - [ ] [HUMAN] Power BI refresh configured
 - [ ] [HUMAN] Operations and finance sign-off
 - [ ] Step 14 complete
-Evidence (2026-12-26, step 14) — pytest passed. Fresh checkout, isolated virtual environment and new PostgreSQL volume on this host passed. Final build passed 31 dbt nodes. SQL access checks passed. Injected missing hour triggered an alert and preserved schema, timestamp and contribution. Foreground hourly mode available. External scheduling pending.
+Evidence (2026-12-26, step 14) — pytest passed. Fresh checkout, isolated virtual environment and new PostgreSQL volume on this host passed. Final build passed 31 dbt nodes. SQL access checks passed. Injected missing hour triggered an alert and preserved schema, timestamp and contribution. Foreground hourly mode available. See the Compose scheduler verification below.
 Notes:
 
 ## Release follow-up
@@ -168,3 +168,4 @@ Notes:
 - Compose hourly profile published run 6 with 31 passing dbt nodes. PostgreSQL and the non-root scheduler use restart policies. A running Docker host is still required.
 - Reporting role passed all 12 table checks and reconciled 4,541 detail rows against ten SQL summaries. Power Query and DAX still need Desktop testing.
 - Recovery rehearsal passed in a disposable PostgreSQL 16 instance. Verified 6,745 requests, INR 43,835.00 contribution, 480 forecasts and original publication time after rollback.
+- Windows report creation, RLS, gateway, refresh, alerts and approval steps are documented in [release.md](release.md). Human approvals remain open.
