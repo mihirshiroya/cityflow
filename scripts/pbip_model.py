@@ -201,9 +201,9 @@ def build(data):
         ],
     )
     measures = []
-    for line in (BI / "measures.dax").read_text().splitlines() + (
+    for line in (BI / "measures.dax").read_text(encoding="utf-8").splitlines() + (
         BI / "project_extras.dax"
-    ).read_text().splitlines():
+    ).read_text(encoding="utf-8").splitlines():
         key, expr = line.split(" = ", 1)
         fmt = "#,0"
         if "%" in key or key in ["Utilization", "Repeat 30d"]:
@@ -220,11 +220,11 @@ def build(data):
             fmt = MONEY
         if key in ["Data Cutoff", "Published At"]:
             fmt = "dd MMM yyyy HH:mm"
-        if key in ["Snapshot", "Feed status"]:
+        if key in ["Snapshot", "Job shading", "Retention shading"]:
             measures.append(dict(name=key, expression=expr))
             continue
         measures.append(dict(name=key, expression=expr, formatString=fmt))
-    tables["mart_request"]["measures"] = measures
+    tables["refresh"]["measures"] = measures
     return dict(
         name="CityFlow",
         compatibilityLevel=1600,

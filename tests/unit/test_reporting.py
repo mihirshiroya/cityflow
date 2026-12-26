@@ -7,7 +7,7 @@ def test_measure_installation():
     files = ROOT / "powerbi"
     query = run_path(str(ROOT / "scripts/bi_evidence.py"))["measure_query"]()
     assert query == (files / "install.dax").read_text()
-    names = re.findall(r"MEASURE 'mart_request'\[([^\]]+)\]", query)
+    names = re.findall(r"MEASURE 'refresh'\[([^\]]+)\]", query)
     assert len(names) == len(set(names)) >= 25
     assert "cohorts[" not in query
     assert "mart.mart_request" not in (files / "compare.sql").read_text()

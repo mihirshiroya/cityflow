@@ -158,197 +158,6 @@
               ]
             }
           }
-        ],
-        "measures": [
-          {
-            "name": "Requests",
-            "expression": "COUNTROWS(mart_request)",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Open Jobs",
-            "expression": "CALCULATE([Requests], ISBLANK(mart_request[finished]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Cancelled",
-            "expression": "CALCULATE([Requests], mart_request[status] = \"cancelled\")",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Failed",
-            "expression": "CALCULATE([Requests], mart_request[status] = \"failed\")",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Cancellation %",
-            "expression": "DIVIDE([Cancelled], [Requests])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Completed",
-            "expression": "CALCULATE([Requests], mart_request[status] = \"completed\")",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Promised",
-            "expression": "CALCULATE([Completed], NOT ISBLANK(mart_request[promise]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Missing Promise",
-            "expression": "[Completed] - [Promised]",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Timely",
-            "expression": "CALCULATE([Promised], FILTER(mart_request, mart_request[finished] <= mart_request[promise]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "On Time %",
-            "expression": "DIVIDE([Timely], [Promised])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Net Revenue",
-            "expression": "SUM(mart_request[net_revenue])",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "Contribution",
-            "expression": "SUM(mart_request[contribution])",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "Margin %",
-            "expression": "DIVIDE([Contribution], [Net Revenue])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Contribution per Request",
-            "expression": "DIVIDE([Contribution], [Requests])",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "Utilization",
-            "expression": "DIVIDE(SUM(workforce[busy]), SUM(workforce[online]))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Hourly Earnings",
-            "expression": "DIVIDE(60 * SUM(workforce[earnings]), SUM(workforce[online]))",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "Eligible Customers",
-            "expression": "CALCULATE(SUM(customer_groups[denominator]), customer_groups[metric] = \"repeat\")",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Repeat 30d",
-            "expression": "DIVIDE(CALCULATE(SUM(customer_groups[customers]), customer_groups[metric] = \"repeat\"), [Eligible Customers])",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Retention %",
-            "expression": "IF(HASONEVALUE(customer_groups[elapsed_week]), DIVIDE(CALCULATE(SUM(customer_groups[customers]), customer_groups[metric] = \"retention\"), CALCULATE(SUM(customer_groups[denominator]), customer_groups[metric] = \"retention\")))",
-            "formatString": "0.00%"
-          },
-          {
-            "name": "Overlap Customers",
-            "expression": "CALCULATE(SUM(customer_groups[customers]), customer_groups[metric] = \"overlap\")",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Risk Customers",
-            "expression": "SUM(risk_groups[customers])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Stockout Snapshots",
-            "expression": "COUNTROWS(mart_stockouts)",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Review Holds",
-            "expression": "SUM(mart_holds[holds])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Observed Jobs",
-            "expression": "IF(ISEMPTY(FILTER(mart_zone_hour, mart_zone_hour[missing_feed])), SUM(mart_zone_hour[jobs]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Forecast Jobs",
-            "expression": "SUM(demand[value])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Riders Needed",
-            "expression": "IF(HASONEVALUE(staffing[target]), SUM(staffing[needed]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Scheduled Riders",
-            "expression": "IF(HASONEVALUE(staffing[target]), SUM(staffing[scheduled]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Rider Gap",
-            "expression": "IF(HASONEVALUE(staffing[target]), SUM(staffing[gap]))",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Data Cutoff",
-            "expression": "MAX('refresh'[cutoff])",
-            "formatString": "dd MMM yyyy HH:mm"
-          },
-          {
-            "name": "Published At",
-            "expression": "MAX('refresh'[published_at])",
-            "formatString": "dd MMM yyyy HH:mm"
-          },
-          {
-            "name": "Cost change",
-            "expression": "SWITCH(SELECTEDVALUE(Bridge[Step]),\"1 Revenue\",[Net Revenue],\"2 Payouts\",-SUM(mart_request[payouts]),\"3 Incentives\",-SUM(mart_request[incentives]),\"4 Processing\",-SUM(mart_request[processing]),\"5 Other costs\",-SUM(mart_request[other_costs]))",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "Payouts INR",
-            "expression": "SUM(mart_request[payouts])",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "Processing INR",
-            "expression": "SUM(mart_request[processing])",
-            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
-          },
-          {
-            "name": "High risk",
-            "expression": "CALCULATE([Risk Customers], risk_groups[high_risk] = TRUE())",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Peak riders",
-            "expression": "MAXX(VALUES(TargetTime[target]),[Riders Needed])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Peak gap",
-            "expression": "MAXX(VALUES(TargetTime[target]),[Rider Gap])",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Baseline jobs",
-            "expression": "CALCULATE(SUM(baseline[baseline_requests]),baseline[period] = 0)",
-            "formatString": "#,0"
-          },
-          {
-            "name": "Snapshot",
-            "expression": "\"SYNTHETIC   /   PILOT     •     \" & IF([Data Cutoff] < UTCNOW() - TIME(2,0,0),\"HISTORICAL\",\"CURRENT\") & \"     •     Cutoff  \" & FORMAT([Data Cutoff],\"dd MMM yyyy HH:mm\") & \" UTC     •     Published  \" & FORMAT([Published At],\"dd MMM yyyy HH:mm\") & \" UTC     •     Open  \" & FORMAT(COALESCE([Open Jobs],0),\"#,0\")"
-          }
         ]
       },
       {
@@ -1072,6 +881,225 @@
                 "    Typed"
               ]
             }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Requests",
+            "expression": "COUNTROWS(mart_request)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open Jobs",
+            "expression": "CALCULATE([Requests], ISBLANK(mart_request[finished]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cancelled",
+            "expression": "CALCULATE([Requests], mart_request[status] = \"cancelled\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Failed",
+            "expression": "CALCULATE([Requests], mart_request[status] = \"failed\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cancellation %",
+            "expression": "DIVIDE([Cancelled], [Requests])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Completed",
+            "expression": "CALCULATE([Requests], mart_request[status] = \"completed\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Promised",
+            "expression": "CALCULATE([Completed], NOT ISBLANK(mart_request[promise]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Missing Promise",
+            "expression": "[Completed] - [Promised]",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Timely",
+            "expression": "CALCULATE([Promised], FILTER(mart_request, mart_request[finished] <= mart_request[promise]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "On Time %",
+            "expression": "DIVIDE([Timely], [Promised])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Net Revenue",
+            "expression": "SUM(mart_request[net_revenue])",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "Contribution",
+            "expression": "SUM(mart_request[contribution])",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "Margin %",
+            "expression": "DIVIDE([Contribution], [Net Revenue])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Contribution per Request",
+            "expression": "DIVIDE([Contribution], [Requests])",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "Utilization",
+            "expression": "DIVIDE(SUM(workforce[busy]), SUM(workforce[online]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Hourly Earnings",
+            "expression": "DIVIDE(60 * SUM(workforce[earnings]), SUM(workforce[online]))",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "Eligible Customers",
+            "expression": "CALCULATE(SUM(customer_groups[denominator]), customer_groups[metric] = \"repeat\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat 30d",
+            "expression": "DIVIDE(CALCULATE(SUM(customer_groups[customers]), customer_groups[metric] = \"repeat\"), [Eligible Customers])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Retention %",
+            "expression": "IF(HASONEVALUE(customer_groups[elapsed_week]), DIVIDE(CALCULATE(SUM(customer_groups[customers]), customer_groups[metric] = \"retention\"), CALCULATE(SUM(customer_groups[denominator]), customer_groups[metric] = \"retention\")))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Overlap Customers",
+            "expression": "CALCULATE(SUM(customer_groups[customers]), customer_groups[metric] = \"overlap\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Risk Customers",
+            "expression": "SUM(risk_groups[customers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Stockout Snapshots",
+            "expression": "COUNTROWS(mart_stockouts)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Review Holds",
+            "expression": "SUM(mart_holds[holds])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Observed Jobs",
+            "expression": "IF(ISEMPTY(FILTER(mart_zone_hour, mart_zone_hour[missing_feed])), SUM(mart_zone_hour[jobs]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Forecast Jobs",
+            "expression": "SUM(demand[value])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Riders Needed",
+            "expression": "IF(HASONEVALUE(staffing[target]), SUM(staffing[needed]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Scheduled Riders",
+            "expression": "IF(HASONEVALUE(staffing[target]), SUM(staffing[scheduled]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Rider Gap",
+            "expression": "IF(HASONEVALUE(staffing[target]), SUM(staffing[gap]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Data Cutoff",
+            "expression": "MAX('refresh'[cutoff])",
+            "formatString": "dd MMM yyyy HH:mm"
+          },
+          {
+            "name": "Published At",
+            "expression": "MAX('refresh'[published_at])",
+            "formatString": "dd MMM yyyy HH:mm"
+          },
+          {
+            "name": "Cost change",
+            "expression": "SWITCH(SELECTEDVALUE(Bridge[Step]),\"1 Revenue\",[Net Revenue],\"2 Payouts\",-SUM(mart_request[payouts]),\"3 Incentives\",-SUM(mart_request[incentives]),\"4 Processing\",-SUM(mart_request[processing]),\"5 Other costs\",-SUM(mart_request[other_costs]))",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "Payouts INR",
+            "expression": "SUM(mart_request[payouts])",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "Processing INR",
+            "expression": "SUM(mart_request[processing])",
+            "formatString": "₹#,0.00;(₹#,0.00);₹0.00"
+          },
+          {
+            "name": "High risk",
+            "expression": "CALCULATE([Risk Customers], risk_groups[high_risk] = TRUE())",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Peak riders",
+            "expression": "MAXX(VALUES(TargetTime[target]),[Riders Needed])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Peak gap",
+            "expression": "MAXX(VALUES(TargetTime[target]),[Rider Gap])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Baseline jobs",
+            "expression": "CALCULATE(SUM(baseline[baseline_requests]),baseline[period] = 0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Snapshot",
+            "expression": "\"SYNTHETIC   /   PILOT     •     \" & IF([Data Cutoff] < UTCNOW() - TIME(2,0,0),\"HISTORICAL\",\"CURRENT\") & \"     •     Cutoff  \" & FORMAT([Data Cutoff],\"dd MMM yyyy HH:mm\") & \" UTC     •     Published  \" & FORMAT([Published At],\"dd MMM yyyy HH:mm\") & \" UTC     •     Open  \" & FORMAT(COALESCE([Open Jobs],0),\"#,0\")"
+          },
+          {
+            "name": "Core demand",
+            "expression": "COALESCE([Requests],0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open requests",
+            "expression": "COALESCE([Open Jobs],0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Held reviews",
+            "expression": "COALESCE([Review Holds],0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Exceptions",
+            "expression": "COALESCE([Failed],0)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Job shading",
+            "expression": "SWITCH(TRUE(),ISBLANK([Observed Jobs]),\"#E5E7EB\",[Observed Jobs] = 0,\"#F8FAFC\",[Observed Jobs] < 10,\"#DBF5EF\",[Observed Jobs] < 50,\"#96E2CF\",[Observed Jobs] < 100,\"#54CFB6\",\"#25AB99\")"
+          },
+          {
+            "name": "Retention shading",
+            "expression": "SWITCH(TRUE(),ISBLANK([Retention %]),\"#F8FAFC\",[Retention %] < 0.15,\"#DBF5EF\",[Retention %] < 0.30,\"#96E2CF\",\"#54CFB6\")"
           }
         ]
       },

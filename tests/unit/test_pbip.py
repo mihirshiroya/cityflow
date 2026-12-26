@@ -42,3 +42,11 @@ def test_snapshot():
         for k in ["risk_groups", "customer_groups"]
         for row in data[k]
     )
+
+
+def test_no_name_collisions():
+    for table in TABLES.values():
+        cols = {c["name"].casefold() for c in table["columns"]}
+        assert not cols.intersection(
+            m["name"].casefold() for m in table.get("measures", [])
+        )

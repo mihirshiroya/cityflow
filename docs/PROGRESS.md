@@ -170,3 +170,4 @@ Notes:
 - Recovery rehearsal passed in a disposable PostgreSQL 16 instance. Verified 6,745 requests, INR 43,835.00 contribution, 480 forecasts and original publication time after rollback.
 - Windows report creation, RLS, gateway, refresh, alerts and approval steps are documented in [release.md](release.md). Human approvals remain open.
 - Portable Power BI model built from the synthetic reader snapshot. Microsoft Tabular Object Model deserialized 18 tables and 30 relationships. Embedded input totals checked in pytest.
+- Moved measures to the refresh table to avoid the Contribution measure and contribution column sharing a name. Added zero-count cards and matrix colour measures.

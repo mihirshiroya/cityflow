@@ -7,7 +7,7 @@ from cityflow.config import ROOT
 def measure_query():
     measures = (ROOT / "powerbi/measures.dax").read_text().splitlines()
     definitions = "\n".join(
-        "    MEASURE 'mart_request'[" + name + "] = " + expr
+        "    MEASURE 'refresh'[" + name + "] = " + expr
         for name, expr in (line.split(" = ", 1) for line in measures)
     )
     return "DEFINE\n" + definitions + """
