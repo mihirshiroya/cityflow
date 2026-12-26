@@ -75,12 +75,12 @@ Notes:
 
 
 ## Step 7: Core warehouse
-- [ ] Dimensions
-- [ ] Facts at the stated grains
-- [ ] Key, reference and overlap tests
-- [ ] R5 test passes (60-minute limit)
-- [ ] Step 7 complete
-Evidence (date, commit, command, result):
+- [x] Dimensions
+- [x] Facts at the stated grains
+- [x] Key, reference and overlap tests
+- [x] R5 test passes (60-minute limit)
+- [x] Step 7 complete
+Evidence (2026-12-26, step 07) — pytest passed. dbt build --select staging core passed 15 nodes. Midnight split returned 20 and 30 minutes.
 Notes:
 
 

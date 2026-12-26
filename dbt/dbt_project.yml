@@ -4,6 +4,7 @@ config-version: 2
 profile: cityflow
 models:
   cityflow:
+    +materialized: table
     staging:
       +schema: staging
     core:
