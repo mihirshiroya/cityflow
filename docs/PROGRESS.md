@@ -132,12 +132,12 @@ Notes:
 
 
 ## Step 12: ETA and demand models
-- [ ] Leakage-safe features and time splits
-- [ ] ETA model vs baseline
-- [ ] Demand model vs baseline
-- [ ] Scores stored and evaluation report
-- [ ] Step 12 complete
-Evidence (date, commit, command, result):
+- [x] Leakage-safe features and time splits
+- [x] ETA model vs baseline
+- [x] Demand model vs baseline
+- [x] Scores stored and evaluation report
+- [x] Step 12 complete
+Evidence (2026-12-26, step 12) — pytest passed. Synthetic backtest stored 640 ETA and 480 demand scores. Future mutation test passed.
 Notes:
 
 
