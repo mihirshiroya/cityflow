@@ -31,3 +31,14 @@ Tune from 2025-05-19 18:30:00+00:00, test from 2025-06-09 18:30:00+00:00, 10080 
 baseline peak mean signed jobs -0.0010
 
 model peak mean signed jobs -0.0020
+
+## Customer inactivity
+
+Synthetic 60-day history, 30-day labels. Train, tune and test origins are 90, 60 and 30 days before 2025-06-30 18:30:00+00:00. Test population 573. Logistic C 0.01.
+
+| Ranking | Top decile precision | Brier score |
+|---|---:|---:|
+| Recency percentile | 0.2586 | 0.3286 |
+| Logistic | 0.2759 | 0.1806 |
+
+Selected logistic-v1. Percentiles measure rank only. Brier scores compare squared errors against observed inactivity.

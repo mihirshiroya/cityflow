@@ -8,8 +8,8 @@ from cityflow.config import load_settings, ROOT
 from cityflow.db import connect, initialize
 
 
-def frame(db, sql):
-    c = db.execute(sql)
+def frame(db, sql, params=None):
+    c = db.execute(sql, params)
     return pd.DataFrame(c.fetchall(), columns=[d.name for d in c.description])
 
 

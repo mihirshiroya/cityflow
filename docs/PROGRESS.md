@@ -142,12 +142,12 @@ Notes:
 
 
 ## Step 13: Riders, customer risk, pricing
-- [ ] Riders-needed calculation (10-rider test)
-- [ ] Churn risk model vs recency
-- [ ] Price simulation with fallbacks
+- [x] Riders-needed calculation (10-rider test)
+- [x] Churn risk model vs recency
+- [x] Price simulation with fallbacks
 - [ ] [HUMAN] Pages 3 and 4 updated
 - [ ] Step 13 complete
-Evidence (date, commit, command, result):
+Evidence (2026-12-26, step 13) — pytest passed. Capacity, pricing and label tests passed. Wrote 120 staffing and 360 price scenarios. Desktop changes pending.
 Notes:
 
 

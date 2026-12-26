@@ -50,3 +50,10 @@ export, drill, tooltip, cross-filter, Analyze in Excel and direct dataset
 access. Check counts of 9 and 10 at every permitted grouping. Verify no
 restricted detail or disallowed city escapes. Record roles, refresh time,
 expected and actual totals, screenshots and reviewer approval before release.
+
+For page 3 group risk scores by target month and version. Compare the top
+decile against the remainder using the protected risk_groups table. Never
+interpret a recency percentile as a probability. For page 4 use staffing
+by zone and target, with demand scores filtered by service separately.
+Scheduled supply repeats the last observed day in this synthetic pilot.
+Use price_scenario only for offline review. Flagged rows use base price.
