@@ -106,16 +106,16 @@ Notes:
 
 
 ## Step 10: Power BI semantic model
-- [ ] model.md and measures.dax
+- [x] model.md and measures.dax
 
 
 
 
-- [ ] SQL comparison queries
+- [x] SQL comparison queries
 - [ ] [HUMAN] PBIX model built
 - [ ] [HUMAN] Totals match SQL
 - [ ] Step 10 complete
-Evidence (date, commit, command, result):
+Evidence (2026-12-26, step 10) — pytest passed. SQL produced four services and total in both windows plus detail. Desktop validation pending.
 Notes:
 
 
