@@ -174,3 +174,4 @@ Notes:
 - Business performance page added with local model link, synced slicers, monthly trends, contribution waterfall and request-level detail. PBIR schemas and bindings checked.
 - Operations page added with quality trends, workforce and stock metrics, holds and longest-job detail. Schema, position and binding checks passed.
 - Customers page uses suppressed aggregates only, with separate cohort and risk snapshot controls. Verified group sizes and report bindings.
+- Geographic demand page includes hourly heatmap, service forecast and shared capacity. Zone bars stand in for unprovided pilot polygons.

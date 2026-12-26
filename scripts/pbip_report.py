@@ -454,7 +454,52 @@ def customers():
     return p
 
 
-PAGES = [business, operations, customers]
+def geographic():
+    p = Page(
+        4,
+        "Geographic demand",
+        COMMON,
+        [
+            ("Observed jobs", "Observed Jobs"),
+            ("Next 24 hours   /   jobs", "Forecast Jobs"),
+            ("Peak riders   /   shared", "Peak riders"),
+            ("Peak gap   /   shared", "Peak gap"),
+        ],
+    )
+    p.plot(
+        (24, 292, 420, 260),
+        "01    Orders by pickup zone",
+        "Zone.zone",
+        "Observed Jobs",
+        kind="clusteredBarChart",
+    )
+    p.matrix(
+        (456, 292, 960, 260),
+        "02    Local demand   /   weekday × hour   •   IST",
+        "mart_zone_hour.weekday",
+        "mart_zone_hour.hour",
+        "Observed Jobs",
+        "Job shading",
+    )
+    p.plot(
+        BOTTOM,
+        "03    Forecast jobs   /   next 24 hours IST",
+        "TargetTime.Hour",
+        "Forecast Jobs",
+        kind="clusteredColumnChart",
+    )
+    p.plot(
+        END,
+        "04    Shared riders   /   all services   •   IST",
+        "TargetTime.Hour",
+        "Riders Needed",
+        "Scheduled Riders",
+        "Rider Gap",
+    )
+    return p
+
+
+PAGES = [business, operations, customers, geographic]
 
 
 def generate():
