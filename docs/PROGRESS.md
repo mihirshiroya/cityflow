@@ -96,12 +96,12 @@ Notes:
 
 
 ## Step 9: KPIs, cohorts and reconciliation
-- [ ] KPI views
-- [ ] Cohort and weekly snapshot
-- [ ] Baseline and matched-zone view
-- [ ] Worked example matches exactly
-- [ ] Step 9 complete
-Evidence (date, commit, command, result):
+- [x] KPI views
+- [x] Cohort and weekly snapshot
+- [x] Baseline and matched-zone view
+- [x] Worked example matches exactly
+- [x] Step 9 complete
+Evidence (2026-12-26, step 09) — pytest passed. SQL golden results 87.5%, 20%, 85, 17, 20% and 1.70. Mart build passed.
 Notes:
 
 
