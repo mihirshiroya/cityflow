@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "9f05a4af44ce8436e7a7",
+  "position": {
+    "x": 24,
+    "y": 564,
+    "width": 1392,
+    "height": 266,
+    "z": 15000,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'03    Longest jobs   /   elapsed minutes and latest stage'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18354A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "request_id"
+                }
+              },
+              "queryRef": "mart_request.request_id",
+              "nativeQueryRef": "Request Id",
+              "displayName": "Request Id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "service"
+                }
+              },
+              "queryRef": "mart_request.service",
+              "nativeQueryRef": "Service",
+              "displayName": "Service"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "zone"
+                }
+              },
+              "queryRef": "mart_request.zone",
+              "nativeQueryRef": "Zone",
+              "displayName": "Zone"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "mart_request.status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "elapsed_minutes"
+                }
+              },
+              "queryRef": "mart_request.elapsed_minutes",
+              "nativeQueryRef": "Elapsed Minutes",
+              "displayName": "Elapsed Minutes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "promise"
+                }
+              },
+              "queryRef": "mart_request.promise",
+              "nativeQueryRef": "Promise",
+              "displayName": "Promise"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "eta"
+                }
+              },
+              "queryRef": "mart_request.eta",
+              "nativeQueryRef": "Eta",
+              "displayName": "Eta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mart_request"
+                    }
+                  },
+                  "Property": "finished"
+                }
+              },
+              "queryRef": "mart_request.finished",
+              "nativeQueryRef": "Finished",
+              "displayName": "Finished"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "mart_request"
+                  }
+                },
+                "Property": "elapsed_minutes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -175,7 +175,16 @@ class Page:
             )
 
     def add(
-        self, box, kind, title, roles=None, bg=WHITE, fg=INK, sort=None, **attributes
+        self,
+        box,
+        kind,
+        title,
+        roles=None,
+        bg=WHITE,
+        fg=INK,
+        sort=None,
+        descending=False,
+        **attributes,
     ):
         x, y, w, h = box
         self.count += 1
@@ -204,7 +213,12 @@ class Page:
             )
             if sort:
                 spec["query"]["sortDefinition"] = dict(
-                    sort=[dict(field=field(sort), direction="Ascending")]
+                    sort=[
+                        dict(
+                            field=field(sort),
+                            direction="Descending" if descending else "Ascending",
+                        )
+                    ]
                 )
         data = dict(
             name=name,
@@ -340,7 +354,59 @@ def business():
     return p
 
 
-PAGES = [business]
+def operations():
+    p = Page(
+        2,
+        "Operations",
+        COMMON,
+        [
+            ("On time", "On Time %"),
+            ("Cancellation rate", "Cancellation %"),
+            ("Open requests", "Open requests"),
+            ("Failed jobs", "Exceptions"),
+            ("Stockout snapshots", "Stockout Snapshots"),
+            ("Review holds", "Held reviews"),
+        ],
+    )
+    p.plot(
+        TOP,
+        "01    Service quality   /   by booking month",
+        "BookingDate.Month",
+        "On Time %",
+        "Cancellation %",
+    )
+    p.grid(
+        RIGHT,
+        "02    Rider capacity   /   shared across services",
+        "Zone.zone",
+        "Utilization",
+        "Hourly Earnings",
+        "Stockout Snapshots",
+        "Held reviews",
+    )
+    p.add(
+        WIDE,
+        "tableEx",
+        "03    Longest jobs   /   elapsed minutes and latest stage",
+        dict(
+            Values=[
+                "mart_request.request_id",
+                "mart_request.service",
+                "mart_request.zone",
+                "mart_request.status",
+                "mart_request.elapsed_minutes",
+                "mart_request.promise",
+                "mart_request.eta",
+                "mart_request.finished",
+            ]
+        ),
+        sort="mart_request.elapsed_minutes",
+        descending=True,
+    )
+    return p
+
+
+PAGES = [business, operations]
 
 
 def generate():
