@@ -4,7 +4,14 @@ from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, PositiveInt, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    PositiveInt,
+    field_validator,
+    model_validator,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PATH = ROOT / "config/settings.yml"
@@ -22,7 +29,9 @@ class Revenue(Config):
 
     @model_validator(mode="after")
     def disjoint(self):
-        if self.positive & self.negative or self.excluded & (self.positive | self.negative):
+        if self.positive & self.negative or self.excluded & (
+            self.positive | self.negative
+        ):
             raise ValueError("Revenue categories must be disjoint")
         return self
 

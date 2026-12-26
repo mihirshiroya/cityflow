@@ -27,12 +27,12 @@ Notes: Human review of contracts and decisions pending. Power BI capacity remain
 
 
 ## Step 3: Database schemas and raw layer
-- [ ] Six schemas created
-- [ ] Append-only raw tables
-- [ ] ops checkpoint, exception and run tables
-- [ ] Init is re-runnable
-- [ ] Step 3 complete
-Evidence (date, commit, command, result):
+- [x] Six schemas created
+- [x] Append-only raw tables
+- [x] ops checkpoint, exception and run tables
+- [x] Init is re-runnable
+- [x] Step 3 complete
+Evidence (2026-12-26, step 03) — pytest passed. Initialized twice and rejected UPDATE, DELETE and TRUNCATE.
 Notes:
 
 

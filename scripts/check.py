@@ -1,4 +1,5 @@
 """Run from the project root with the virtual environment active."""
+
 import os
 import subprocess
 

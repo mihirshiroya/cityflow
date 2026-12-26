@@ -1,4 +1,5 @@
 """Initialize only a new local development database password."""
+
 import os
 import secrets
 from pathlib import Path
