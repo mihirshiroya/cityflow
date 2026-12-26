@@ -1,0 +1,17 @@
+{
+  "name": "CityFlow Harbour",
+  "dataColors": [
+    "#087F78",
+    "#3763B0",
+    "#E48C37",
+    "#895CA8",
+    "#50B7B5",
+    "#BA4C57"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#18354A",
+  "tableAccent": "#087F78",
+  "good": "#087F78",
+  "neutral": "#D58A24",
+  "bad": "#BC4949"
+}

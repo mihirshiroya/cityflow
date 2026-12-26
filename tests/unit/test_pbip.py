@@ -50,3 +50,41 @@ def test_no_name_collisions():
         assert not cols.intersection(
             m["name"].casefold() for m in table.get("measures", [])
         )
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_project_and_bindings():
+    report = PROJECT / read(PROJECT / "CityFlow.pbip")["artifacts"][0]["report"]["path"]
+    model_path = read(report / "definition.pbir")["datasetReference"]["byPath"]["path"]
+    assert (report / model_path / "model.bim").is_file()
+    pages = report / "definition/pages"
+    meta = read(pages / "pages.json")
+    assert meta["activePageName"] == meta["pageOrder"][0]
+    assert set(meta["pageOrder"]) == {p.name for p in pages.iterdir() if p.is_dir()}
+    for folder in meta["pageOrder"]:
+        page = read(pages / folder / "page.json")
+        boxes = []
+        for path in (pages / folder / "visuals").glob("*/visual.json"):
+            obj = read(path)
+            assert path.parent.name == obj["name"]
+            point = obj["position"]
+            left, top = point["x"], point["y"]
+            right, bottom = left + point["width"], top + point["height"]
+            assert (
+                0 <= left < right <= page["width"]
+                and 0 <= top < bottom <= page["height"]
+            )
+            for x, y, r, b in boxes:
+                assert right <= x or left >= r or bottom <= y or top >= b
+            boxes.append((left, top, right, bottom))
+            for role in obj["visual"].get("query", {}).get("queryState", {}).values():
+                for p in role["projections"]:
+                    kind, expr = next(iter(p["field"].items()))
+                    table = TABLES[expr["Expression"]["SourceRef"]["Entity"]]
+                    assert expr["Property"] in [
+                        item["name"] for item in table[kind.lower() + "s"]
+                    ]
+        assert len(boxes) >= 10
