@@ -1,0 +1,15 @@
+import os
+
+import psycopg
+from dotenv import load_dotenv
+
+from cityflow.config import ROOT
+
+
+def connect():
+    load_dotenv(ROOT / ".env")
+    return psycopg.connect(
+        host="127.0.0.1", dbname="cityflow", user="cityflow", port=5432,
+        password=os.environ["POSTGRES_PASSWORD"], options="-c timezone=UTC",
+        connect_timeout=5,
+    )

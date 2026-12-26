@@ -1,0 +1,163 @@
+# CityFlow progress
+Rules: [ ] pending, [x] done and verified. Tick a box only after its check has passed.
+Tick Step complete only when every box above it is ticked. [HUMAN] boxes are ticked by the human only.
+If blocked, leave the box empty and write the reason under Notes.
+
+
+## Step 1: Project scaffold
+- [x] Repo layout, git, .gitignore
+- [x] PostgreSQL runs via Docker Compose
+- [x] Pinned dependencies and config loader
+- [x] dbt connects with exact schema names
+- [x] README setup steps
+- [x] Step 1 complete
+Evidence (2026-12-26, step 01) — Clean copy with new volume, uv sync --locked, docker compose up -d --wait, 5 pytest passes, dbt debug connected, check_schemas passed.
+Notes:
+
+
+## Step 2: Contracts and business rules
+- [ ] Event contract and JSON Schema
+- [ ] State machines for four services
+- [ ] KPI dictionary with null and date rules
+- [ ] Ledger sign convention
+- [ ] [HUMAN] Contracts and DECISIONS.md approved
+- [ ] Step 2 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 3: Database schemas and raw layer
+- [ ] Six schemas created
+- [ ] Append-only raw tables
+- [ ] ops checkpoint, exception and run tables
+- [ ] Init is re-runnable
+- [ ] Step 3 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 4: Synthetic data and golden fixtures
+- [ ] Seeded six-month, five-zone generator
+- [ ] Golden edge-case fixtures
+- [ ] Worked example fixture
+- [ ] Concurrent stock test passes
+- [ ] Pharmacy approval block tested
+- [ ] Step 4 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 5: Ingestion, deduplication, replay
+- [ ] Immutable batch loading
+- [ ] Replay window and deduplication
+
+
+
+
+- [ ] Exception handling
+- [ ] Checkpoint only advances on success
+- [ ] Step 5 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 6: State rebuild and validation
+- [ ] State machine with unit tests
+- [ ] Event-order rebuild
+- [ ] R1 test passes
+- [ ] R2 test passes
+- [ ] R3 test passes
+- [ ] R4 test passes
+- [ ] R6 test passes
+- [ ] Step 6 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 7: Core warehouse
+- [ ] Dimensions
+- [ ] Facts at the stated grains
+- [ ] Key, reference and overlap tests
+- [ ] R5 test passes (60-minute limit)
+- [ ] Step 7 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 8: SQL marts
+- [ ] mart_request without fan-out
+- [ ] mart_ledger_daily
+- [ ] mart_zone_hour with zero vs unknown
+- [ ] Operational and restricted marts
+- [ ] Extra-line invariance test
+- [ ] Step 8 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 9: KPIs, cohorts and reconciliation
+- [ ] KPI views
+- [ ] Cohort and weekly snapshot
+- [ ] Baseline and matched-zone view
+- [ ] Worked example matches exactly
+- [ ] Step 9 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 10: Power BI semantic model
+- [ ] model.md and measures.dax
+
+
+
+
+- [ ] SQL comparison queries
+- [ ] [HUMAN] PBIX model built
+- [ ] [HUMAN] Totals match SQL
+- [ ] Step 10 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 11: Report pages and access control
+- [ ] pages.md specification
+- [ ] [HUMAN] Business performance page
+- [ ] [HUMAN] Operations page
+- [ ] [HUMAN] Customers page
+- [ ] [HUMAN] Geographic demand page
+- [ ] [HUMAN] Access, export and suppression tests
+- [ ] Step 11 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 12: ETA and demand models
+- [ ] Leakage-safe features and time splits
+- [ ] ETA model vs baseline
+- [ ] Demand model vs baseline
+- [ ] Scores stored and evaluation report
+- [ ] Step 12 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 13: Riders, customer risk, pricing
+- [ ] Riders-needed calculation (10-rider test)
+- [ ] Churn risk model vs recency
+- [ ] Price simulation with fallbacks
+- [ ] [HUMAN] Pages 3 and 4 updated
+- [ ] Step 13 complete
+Evidence (date, commit, command, result):
+Notes:
+
+
+## Step 14: Orchestration and release
+- [ ] Single pipeline with lock
+- [ ] Publish only validated snapshot
+- [ ] Schedule and alerts
+- [ ] Runbook and clean-machine run
+- [ ] [HUMAN] Power BI refresh configured
+- [ ] [HUMAN] Operations and finance sign-off
+- [ ] Step 14 complete
+Evidence (date, commit, command, result):
+Notes:

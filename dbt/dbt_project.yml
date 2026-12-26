@@ -1,0 +1,12 @@
+name: cityflow
+version: '1.0.0'
+config-version: 2
+profile: cityflow
+models:
+  cityflow:
+    staging:
+      +schema: staging
+    core:
+      +schema: core
+    mart:
+      +schema: mart

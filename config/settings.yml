@@ -1,0 +1,17 @@
+city: pilot
+timezone: Asia/Kolkata
+currency: INR
+busy_states: [busy]
+online_states: [available, assigned, busy]
+review_rejection: {outcome: failed, reason: review_rejected}
+revenue:
+  positive: [fare, fee, commission]
+  negative: [platform_discount, revenue_refund]
+  excluded: [merchant_proceeds, tax, tip]
+min_customers: 10
+price_cap_multiplier: "1.20"
+replay_hours: 48
+stale_hours: 2
+target_utilization: "0.80"
+terminal_policy: keep_first_published_and_queue_conflicts
+power_bi_capacity: null

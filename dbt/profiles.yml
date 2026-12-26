@@ -1,0 +1,12 @@
+cityflow:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: 127.0.0.1
+      port: 5432
+      user: cityflow
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: cityflow
+      schema: staging
+      threads: 4

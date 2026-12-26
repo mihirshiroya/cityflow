@@ -1,0 +1,17 @@
+.env
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+data/
+*.dump
+*.sql.gz
+*.csv
+*.parquet
+*.pkl
+*.joblib
+*.onnx
+dbt/target/
+dbt/dbt_packages/
+logs/
+.user.yml
