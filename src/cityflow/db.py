@@ -9,7 +9,7 @@ from cityflow.config import ROOT
 def connect():
     load_dotenv(ROOT / ".env")
     return psycopg.connect(
-        host="127.0.0.1",
+        host=os.getenv("CITYFLOW_HOST", "127.0.0.1"),
         dbname="cityflow",
         user="cityflow",
         port=int(os.getenv("CITYFLOW_PORT", "5432")),

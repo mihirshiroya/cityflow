@@ -52,3 +52,18 @@ development only. To keep a foreground scheduler running use
 See [operations](docs/runbook.md), [model results](docs/model_evaluation.md)
 and the [Power BI model](powerbi/model.md). The Windows report and release
 approvals are tracked independently in [progress](docs/PROGRESS.md).
+
+### Restartable hourly service
+
+After creating .env, run `docker compose --profile hourly up -d --build --wait`
+on a dedicated Docker host. The scheduler starts immediately and repeats at
+UTC hour boundaries. Use `docker compose logs --tail 40 scheduler` and check
+ops.pipeline_run for publication. Container readiness alone does not establish
+that a run succeeded. Do not run another scheduler in parallel. To pause both
+services use `docker compose --profile hourly stop`. The database volume persists.
+
+For an enterprise proxy with a trusted system CA bundle, build on Linux using
+`docker build --secret id=ca,src=/etc/ssl/certs/ca-certificates.crt -t cityflow-scheduler .`
+then run `docker compose -p cityflow --profile hourly up -d --no-build --wait`
+from a checkout with Compose project name cityflow. Keep the existing project
+name on an initialized host to preserve volume selection.

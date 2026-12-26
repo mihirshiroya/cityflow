@@ -1,6 +1,7 @@
 services:
   postgres:
     image: postgres:16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: cityflow
       POSTGRES_DB: cityflow
@@ -14,5 +15,21 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  scheduler:
+    profiles: ["hourly"]
+    build: .
+    restart: unless-stopped
+    init: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CITYFLOW_HOST: postgres
+      CITYFLOW_ALERT_URL: ${CITYFLOW_ALERT_URL:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
 volumes:
   warehouse:
