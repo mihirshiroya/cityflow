@@ -10,3 +10,19 @@ do $$ begin
  then raise exception 'unexpected report access'; end if;
 end $$;
 rollback;
+
+begin;
+set local role cityflow_report;
+do $$
+declare t text;
+begin
+ foreach t in array array['public_requests','workforce','mart_stockouts','mart_holds',
+ 'customer_groups','risk_groups','mart_zone_hour','mart_supply','demand','staffing','baseline','refresh'] loop
+  execute format('select * from mart.%I limit 0',t);
+ end loop;
+ if exists(select from information_schema.columns where table_schema='mart'
+           and column_name in ('customer_id','rider_id','reason','payload'))
+ or exists(select from mart.public_requests where service='pharmacy' and finished is null and status<>'pending')
+ then raise exception 'restricted fields visible'; end if;
+end $$;
+rollback;

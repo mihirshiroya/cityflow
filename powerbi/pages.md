@@ -21,7 +21,7 @@ service. Show Hourly Earnings and Utilization by zone and day, unaffected by
 service. Count zero-availability snapshots and sum review holds. Drill open
 jobs to status, elapsed minutes, time since changed, ETA and original promise.
 Keep pharmacy outcomes and review reasons in the restricted operations model.
-Mask detailed pharmacy status on the general report.
+Use only public_requests for the general report.
 
 ## 3 · Customers — growth analyst
 

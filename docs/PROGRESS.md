@@ -166,3 +166,4 @@ Notes:
 
 - HTTPS alerts for pipeline errors and stale feeds. Mock delivery checks cover success, rejected redirects, server errors and insecure URLs. Operator endpoint verification remains pending.
 - Compose hourly profile published run 6 with 31 passing dbt nodes. PostgreSQL and the non-root scheduler use restart policies. A running Docker host is still required.
+- Reporting role passed all 12 table checks and reconciled 4,541 detail rows against ten SQL summaries. Power Query and DAX still need Desktop testing.

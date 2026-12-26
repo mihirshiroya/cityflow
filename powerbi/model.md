@@ -1,38 +1,43 @@
-# Desktop import model
+# Synthetic pilot import model
 
-For general viewers use GetMart("public_requests") renamed to mart_request and only tables granted to cityflow_report. Use risk_groups for risk counts. The detailed import below is for authorized model authors only.
+Use [the release guide](../docs/release.md) for Windows setup. Import only
+the tables allowed by connection.pq with the reporting login. Rename
+public_requests to mart_request. Import customer_groups and risk_groups for
+city-level customer analysis. Never load individual customer, rider or
+pharmacy review data.
 
-Create text parameters Server and Database for the PostgreSQL endpoint and
-cityflow database. Use a read-only reporting login. Paste connection.pq into
-a blank query called GetMart. Invoke GetMart("mart_request") and repeat for
-mart_zone_hour, mart_supply, workforce, mart_stockouts, mart_holds, mart_items,
-cohorts, weekly_customer, baseline and the published score tables. Accept only
-this single-city pilot. Replace the constant city on every feed before expansion.
-Exclude reason, customer and rider identifiers from general viewer extracts.
-Import restricted customer aggregates separately. Never import core review details.
+## Calculated lookup tables
 
-Build distinct lookup tables. Use active single-direction 1:* relationships
-from City[city] to every fact, Zone[zone] and Service[service] to matching
-columns only. Rename stock store to zone for this pilot. Connect BookingDate
-to booking_date and local demand day. Connect separate CohortDate to cohort_date,
-PostingDate to posting_date for finance, SnapshotDate to cutoff day and TargetDate
-to forecast target day. Derive local days in Asia/Kolkata before stripping offsets.
-Keep pooled supply independent of Service. Never relate facts directly.
+Add each definition using Modeling → New table. The pilot uses Asia/Kolkata.
+Use the LocalTime and LocalDate fields generated in Power Query. Do not
+apply local workstation time conversion to booking_date.
 
-Create each line of measures.dax as a separate measure. Set currency to INR,
-percentages to one decimal and IDs to do not summarize. Hide underlying ratio
-columns. Compare each service and grand total with compare.sql for both ranges.
-Check drill-through request IDs against the detail result.
+```dax
+City = DISTINCT(mart_request[city])
+Zone = DISTINCT(mart_request[zone])
+Service = DISTINCT(mart_request[service])
+BookingDate = CALENDAR(MIN(mart_request[booking_date]), MAX(mart_request[booking_date]))
+CohortDate = DISTINCT(customer_groups[cohort_month])
+TargetTime = DISTINCT(staffing[LocalTime])
+```
 
-Define dynamic RLS on City using a secured Access table of authorized UPN/city pairs.
-Filter Access by [UPN] = USERPRINCIPALNAME() and City by
-CONTAINS(Access, Access[UPN], USERPRINCIPALNAME(), Access[city], City[city]).
-No mapping grants no rows. Distribute through Viewer only, without Build or
-reshare rights. Save CityFlow.pbix in the controlled Windows workspace.
+Use active single-direction 1:* relationships from each lookup to these
+fact fields. Remove automatic fact-to-fact relationships and disable auto
+date/time. Mark BookingDate as a date table.
 
-For the restricted aggregate-only page, import customer_groups and risk_groups.
-Use metric = retention for the cohort matrix, repeat for the mature cohort
-chart and overlap for the service combination bars. Divide the summed customer
-count by the summed denominator within a single metric and week. Disable
-matrix totals across weeks and combinations. This pilot exposes monthly
-cohorts at city level only. Do not imply zone or service filters apply there.
+| Lookup | Fact columns |
+|---|---|
+| City[city] | city in every imported reporting table |
+| Zone[zone] | zone in mart_request, workforce, mart_stockouts, mart_holds, mart_zone_hour, mart_supply, demand, staffing and baseline |
+| Service[service] | service in mart_request, mart_zone_hour and demand |
+| BookingDate[Date] | mart_request and mart_holds booking_date, workforce day, LocalDate in mart_stockouts, mart_zone_hour and mart_supply |
+| CohortDate[cohort_month] | customer_groups cohort_month |
+| TargetTime[LocalTime] | staffing and demand LocalTime |
+
+Do not connect Access to the facts. Configure the RLS role in the release
+guide. Restrict access to Viewers. The Access table filters itself and City.
+Use separate target, cohort and booking slicers. Shared staffing, workforce,
+inventory, review holds and city-level aggregates have no service breakdown.
+Do not display them as service-specific metrics. Mark rates as percentages
+and INR amounts as fixed decimal currency. Hide identifiers except request
+ID for authorized drill-through. Never aggregate row percentages.
