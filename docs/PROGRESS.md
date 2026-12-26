@@ -120,14 +120,14 @@ Notes:
 
 
 ## Step 11: Report pages and access control
-- [ ] pages.md specification
+- [x] pages.md specification
 - [ ] [HUMAN] Business performance page
 - [ ] [HUMAN] Operations page
 - [ ] [HUMAN] Customers page
 - [ ] [HUMAN] Geographic demand page
 - [ ] [HUMAN] Access, export and suppression tests
 - [ ] Step 11 complete
-Evidence (date, commit, command, result):
+Evidence (2026-12-26, step 11) — pytest passed. Four page specifications checked against PRD. Desktop and Service tests pending.
 Notes:
 
 
