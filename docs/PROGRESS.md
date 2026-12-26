@@ -37,13 +37,13 @@ Notes:
 
 
 ## Step 4: Synthetic data and golden fixtures
-- [ ] Seeded six-month, five-zone generator
-- [ ] Golden edge-case fixtures
-- [ ] Worked example fixture
-- [ ] Concurrent stock test passes
-- [ ] Pharmacy approval block tested
-- [ ] Step 4 complete
-Evidence (date, commit, command, result):
+- [x] Seeded six-month, five-zone generator
+- [x] Golden edge-case fixtures
+- [x] Worked example fixture
+- [x] Concurrent stock test passes
+- [x] Pharmacy approval block tested
+- [x] Step 4 complete
+Evidence (2026-12-26, step 04) — pytest passed. Full seed replay identical. Two competing reservations produced one winner. Unapproved dispatch rejected.
 Notes:
 
 

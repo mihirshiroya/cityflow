@@ -1,0 +1,21 @@
+is_synthetic: true
+workflows:
+  bike: [submitted, driver_assigned, driver_unassigned, driver_assigned, driver_arrived, trip_started, completed]
+  pharmacy: [submitted, review_required, review_rejected, failed]
+  grocery: [submitted, stock_reserved, cancelled]
+  courier: [submitted, driver_assigned, pickup_scanned, handoff_failed, handoff_retried, handed_off, completed]
+duplicate: [submitted, submitted]
+late: [completed, driver_assigned]
+impossible: [submitted, completed]
+shift: ["23:40", "00:30", 20, 30]
+window: [0, 1, 2]
+outcomes: [completed, completed, completed, completed, completed, completed, completed, completed, cancelled, cancelled]
+minutes: [10, 10, 10, 10, 10, 10, 10, 31, 5, 5]
+promise: 30
+postings:
+  - [fee, "100.00"]
+  - [platform_discount, "-10.00"]
+  - [revenue_refund, "-5.00"]
+  - [payout, "-60.00"]
+  - [processing, "-8.00"]
+expected: ["0.875", "0.20", "85", "17", "0.20", "1.70"]
