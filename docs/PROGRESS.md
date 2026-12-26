@@ -85,13 +85,13 @@ Notes:
 
 
 ## Step 8: SQL marts
-- [ ] mart_request without fan-out
-- [ ] mart_ledger_daily
-- [ ] mart_zone_hour with zero vs unknown
-- [ ] Operational and restricted marts
-- [ ] Extra-line invariance test
-- [ ] Step 8 complete
-Evidence (date, commit, command, result):
+- [x] mart_request without fan-out
+- [x] mart_ledger_daily
+- [x] mart_zone_hour with zero vs unknown
+- [x] Operational and restricted marts
+- [x] Extra-line invariance test
+- [x] Step 8 complete
+Evidence (2026-12-26, step 08) — pytest passed. 25 dbt nodes passed. 86,880 calendar rows. Second line left totals unchanged.
 Notes:
 
 
