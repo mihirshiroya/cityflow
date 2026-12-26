@@ -81,3 +81,19 @@ scheduled refreshes cannot cover hourly updates. Confirm a suitable PPU or
 Premium capacity with the tenant owner. Obtain operations and finance review
 of R1–R6, reconciliation and access tests. Real records require privacy,
 retention and pharmacy compliance approvals.
+
+## Isolated recovery rehearsal
+
+After two successful publications with the current pipeline, run
+`bash scripts/rehearse_restore.sh` between scheduled jobs from the project
+root. The script streams a custom-format dump to a disposable, network-isolated
+PostgreSQL 16 server. It checks request count, contribution, forecast count
+and publication time, switches to the earlier schema in a transaction, then
+rolls back and checks the original metrics again. If a publication overlaps
+the dump, rerun during an idle period. The source is read-only during this
+exercise. The disposable server does not retain a backup or test login grants.
+
+For [release setup](release.md), prefer the Compose hourly profile on an
+always-on Docker host. Do not also install cron. Monitor
+`docker compose logs --tail 40 scheduler` and compare the last finished
+publication against wall-clock time independently from the fixture cutoff.
