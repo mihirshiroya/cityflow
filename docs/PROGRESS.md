@@ -62,15 +62,15 @@ Notes:
 
 
 ## Step 6: State rebuild and validation
-- [ ] State machine with unit tests
-- [ ] Event-order rebuild
-- [ ] R1 test passes
-- [ ] R2 test passes
-- [ ] R3 test passes
-- [ ] R4 test passes
-- [ ] R6 test passes
-- [ ] Step 6 complete
-Evidence (date, commit, command, result):
+- [x] State machine with unit tests
+- [x] Event-order rebuild
+- [x] R1 test passes
+- [x] R2 test passes
+- [x] R3 test passes
+- [x] R4 test passes
+- [x] R6 test passes
+- [x] Step 6 complete
+Evidence (2026-12-26, step 06) — pytest passed. R1–R4, R6 and impossible transition checks passed.
 Notes:
 
 
