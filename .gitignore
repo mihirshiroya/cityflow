@@ -15,3 +15,6 @@ dbt/target/
 dbt/dbt_packages/
 logs/
 .user.yml
+**/.pbi/
+*.pbix
+*.pbit

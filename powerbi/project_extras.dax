@@ -1,0 +1,8 @@
+Cost change = SWITCH(SELECTEDVALUE(Bridge[Step]),"1 Revenue",[Net Revenue],"2 Payouts",-SUM(mart_request[payouts]),"3 Incentives",-SUM(mart_request[incentives]),"4 Processing",-SUM(mart_request[processing]),"5 Other costs",-SUM(mart_request[other_costs]))
+Payouts INR = SUM(mart_request[payouts])
+Processing INR = SUM(mart_request[processing])
+High risk = CALCULATE([Risk Customers], risk_groups[high_risk] = TRUE())
+Peak riders = MAXX(VALUES(TargetTime[target]),[Riders Needed])
+Peak gap = MAXX(VALUES(TargetTime[target]),[Rider Gap])
+Baseline jobs = CALCULATE(SUM(baseline[baseline_requests]),baseline[period] = 0)
+Snapshot = "SYNTHETIC   /   PILOT     •     " & IF([Data Cutoff] < UTCNOW() - TIME(2,0,0),"HISTORICAL","CURRENT") & "     •     Cutoff  " & FORMAT([Data Cutoff],"dd MMM yyyy HH:mm") & " UTC     •     Published  " & FORMAT([Published At],"dd MMM yyyy HH:mm") & " UTC     •     Open  " & FORMAT(COALESCE([Open Jobs],0),"#,0")

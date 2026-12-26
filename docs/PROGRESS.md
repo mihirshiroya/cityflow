@@ -169,3 +169,4 @@ Notes:
 - Reporting role passed all 12 table checks and reconciled 4,541 detail rows against ten SQL summaries. Power Query and DAX still need Desktop testing.
 - Recovery rehearsal passed in a disposable PostgreSQL 16 instance. Verified 6,745 requests, INR 43,835.00 contribution, 480 forecasts and original publication time after rollback.
 - Windows report creation, RLS, gateway, refresh, alerts and approval steps are documented in [release.md](release.md). Human approvals remain open.
+- Portable Power BI model built from the synthetic reader snapshot. Microsoft Tabular Object Model deserialized 18 tables and 30 relationships. Embedded input totals checked in pytest.
