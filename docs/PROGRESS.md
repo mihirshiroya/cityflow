@@ -161,3 +161,7 @@ Notes:
 - [ ] Step 14 complete
 Evidence (2026-12-26, step 14) — pytest passed. Fresh checkout, isolated virtual environment and new PostgreSQL volume on this host passed. Final build passed 31 dbt nodes. SQL access checks passed. Injected missing hour triggered an alert and preserved schema, timestamp and contribution. Foreground hourly mode available. External scheduling pending.
 Notes:
+
+## Release follow-up
+
+- HTTPS alerts for pipeline errors and stale feeds. Mock delivery checks cover success, rejected redirects, server errors and insecure URLs. Operator endpoint verification remains pending.

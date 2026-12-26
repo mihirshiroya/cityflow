@@ -15,6 +15,8 @@ from cityflow.simulator import generate
 from cityflow.ml.forecast import score
 from cityflow.ml.decisions import decisions
 
+from cityflow.alerts import alert
+
 LOCK = 763342
 
 
@@ -122,11 +124,20 @@ def publish(db, run_id):
         "update ops.pipeline_run set finished=clock_timestamp(),status='published',detail=%s where id=%s",
         ("stale synthetic feed" if stale else None, run_id),
     )
-    if stale:
-        print("ALERT stale synthetic feed", cutoff, file=sys.stderr)
+    return cutoff if stale else None
 
 
 def run(feeds=None, batch_id="pilot-v1"):
+    try:
+        stale = execute_pipeline(feeds, batch_id)
+    except Exception as exc:
+        alert(f"pipeline failed ({type(exc).__name__})")
+        raise
+    if stale:
+        alert(f"stale synthetic feed, cutoff {stale.isoformat()}")
+
+
+def execute_pipeline(feeds, batch_id):
     with connect() as db:
         db.autocommit = True
         if not db.execute("select pg_try_advisory_lock(%s)", (LOCK,)).fetchone()[0]:
@@ -153,13 +164,12 @@ def run(feeds=None, batch_id="pilot-v1"):
             with db.transaction():
                 score(db, "candidate")
                 decisions(db, "candidate")
-                publish(db, run_id)
+                return publish(db, run_id)
         except Exception as exc:
             db.execute(
                 "update ops.pipeline_run set finished=clock_timestamp(),status='failed',detail=%s where id=%s",
                 (type(exc).__name__, run_id),
             )
-            print("ALERT pipeline failed", run_id, type(exc).__name__, file=sys.stderr)
             raise
 
 
@@ -172,6 +182,6 @@ if __name__ == "__main__":
         while True:
             try:
                 run()
-            except Exception as error:
-                print("ALERT hourly job", type(error).__name__, file=sys.stderr)
+            except Exception:
+                pass  # run already raised an alert. Retry at the next hour.
             time.sleep(3600 - time.time() % 3600)

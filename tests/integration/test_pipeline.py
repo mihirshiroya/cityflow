@@ -3,7 +3,8 @@ from cityflow.db import connect, initialize
 from cityflow.run_pipeline import run, LOCK
 
 
-def test_broken_batch(capsys):
+def test_broken_batch(capsys, monkeypatch):
+    monkeypatch.setenv("CITYFLOW_ALERT_URL", "")
     with connect() as db:
         initialize(db)
         db.commit()
