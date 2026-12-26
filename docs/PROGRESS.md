@@ -11,19 +11,19 @@ If blocked, leave the box empty and write the reason under Notes.
 - [x] dbt connects with exact schema names
 - [x] README setup steps
 - [x] Step 1 complete
-Evidence (2026-12-26, step 01) — Clean copy with new volume, uv sync --locked, docker compose up -d --wait, 5 pytest passes, dbt debug connected, check_schemas passed.
+Evidence (2026-12-26, 6757e1e) — Clean copy with new volume, uv sync --locked, docker compose up -d --wait, 5 pytest passes, dbt debug connected, check_schemas passed.
 Notes:
 
 
 ## Step 2: Contracts and business rules
-- [ ] Event contract and JSON Schema
-- [ ] State machines for four services
-- [ ] KPI dictionary with null and date rules
-- [ ] Ledger sign convention
+- [x] Event contract and JSON Schema
+- [x] State machines for four services
+- [x] KPI dictionary with null and date rules
+- [x] Ledger sign convention
 - [ ] [HUMAN] Contracts and DECISIONS.md approved
 - [ ] Step 2 complete
-Evidence (date, commit, command, result):
-Notes:
+Evidence (2026-12-26, step 02 draft) — 19 pytest passes including schema validation. Reviewed R1–R6 and metric coverage against PRD pages 2–3.
+Notes: Human review of contracts and decisions pending. Power BI capacity remains unresolved for release.
 
 
 ## Step 3: Database schemas and raw layer

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CityFlow synthetic request transition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "request_id", "source", "service", "event_type", "event_time_utc", "source_updated_at", "ingested_at", "is_synthetic", "payload"],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "(Z|[+]00:00)$"}
+  },
+  "properties": {
+    "event_id": {"$ref": "#/$defs/id"},
+    "request_id": {"$ref": "#/$defs/id"},
+    "source": {"$ref": "#/$defs/id"},
+    "rider_id": {"$ref": "#/$defs/id"},
+    "reason": {"$ref": "#/$defs/id"},
+    "service": {"enum": ["bike", "grocery", "pharmacy", "courier"]},
+    "event_type": {"type": "string"},
+    "event_time_utc": {"$ref": "#/$defs/utc"},
+    "source_updated_at": {"$ref": "#/$defs/utc"},
+    "ingested_at": {"$ref": "#/$defs/utc"},
+    "is_synthetic": {"const": true},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer_id": {"$ref": "#/$defs/id"},
+        "pickup_zone": {"$ref": "#/$defs/id"},
+        "destination_zone": {"$ref": "#/$defs/id"},
+        "quote_id": {"$ref": "#/$defs/id"},
+        "distance_km": {"type": "number", "minimum": 0},
+        "original_promise": {"$ref": "#/$defs/utc"},
+        "eta": {"$ref": "#/$defs/utc"},
+        "reservation_id": {"$ref": "#/$defs/id"},
+        "line_id": {"$ref": "#/$defs/id"},
+        "substitute_sku": {"$ref": "#/$defs/id"},
+        "approval_required": {"type": "boolean"},
+        "window_start": {"$ref": "#/$defs/utc"},
+        "window_end": {"$ref": "#/$defs/utc"},
+        "parcel_class": {"$ref": "#/$defs/id"},
+        "confirmation_id": {"$ref": "#/$defs/id"}
+      }
+    }
+  },
+  "anyOf": [
+    {"properties": {"event_type": {"enum": ["submitted", "driver_assigned", "completed", "cancelled", "failed"]}}},
+    {"properties": {"service": {"const": "bike"}, "event_type": {"enum": ["driver_unassigned", "driver_arrived", "trip_started"]}}},
+    {"properties": {"service": {"const": "grocery"}, "event_type": {"enum": ["stock_reserved", "picking_started", "substitution_applied", "picked", "picked_up"]}}},
+    {"properties": {"service": {"const": "pharmacy"}, "event_type": {"enum": ["review_required", "review_not_required", "review_approved", "review_rejected", "picked_up"]}}},
+    {"properties": {"service": {"const": "courier"}, "event_type": {"enum": ["pickup_scanned", "handoff_failed", "handoff_retried", "handed_off"]}}}
+  ]
+}
