@@ -173,3 +173,4 @@ Notes:
 - Moved measures to the refresh table to avoid the Contribution measure and contribution column sharing a name. Added zero-count cards and matrix colour measures.
 - Business performance page added with local model link, synced slicers, monthly trends, contribution waterfall and request-level detail. PBIR schemas and bindings checked.
 - Operations page added with quality trends, workforce and stock metrics, holds and longest-job detail. Schema, position and binding checks passed.
+- Customers page uses suppressed aggregates only, with separate cohort and risk snapshot controls. Verified group sizes and report bindings.

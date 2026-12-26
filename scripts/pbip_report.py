@@ -166,7 +166,7 @@ class Page:
             )
         for i, (label, key) in enumerate(metrics):
             self.card(
-                (24 + i * 234, 176, 222, 104),
+                (24 + i * (1404 // len(metrics)), 176, 1404 // len(metrics) - 12, 104),
                 key,
                 label,
                 TEAL if i == 0 else WHITE,
@@ -406,7 +406,55 @@ def operations():
     return p
 
 
-PAGES = [business, operations]
+def customers():
+    p = Page(
+        3,
+        "Customers",
+        [
+            ("Acquisition cohort", "CohortDate.cohort_month"),
+            ("Risk snapshot   /   UTC", "risk_groups.cutoff"),
+            ("City", "City.city"),
+        ],
+        [
+            ("Repeat within 30 days", "Repeat 30d"),
+            ("Eligible customers", "Eligible Customers"),
+            ("Scored customers", "Risk Customers"),
+            ("Highest risk decile", "High risk"),
+        ],
+    )
+    p.plot(
+        (24, 292, 436, 260),
+        "01    Repeat rate by cohort",
+        "CohortDate.cohort_month",
+        "Repeat 30d",
+        kind="clusteredColumnChart",
+    )
+    p.plot(
+        (472, 292, 514, 260),
+        "02    Service combinations",
+        "customer_groups.services",
+        "Overlap Customers",
+        kind="clusteredBarChart",
+    )
+    p.plot(
+        (998, 292, 418, 260),
+        "03    Citywide risk bands",
+        "risk_groups.band",
+        "Risk Customers",
+        kind="donutChart",
+    )
+    p.matrix(
+        WIDE,
+        "04    Weekly retention   /   weeks since first completion   •   small groups suppressed",
+        "CohortDate.cohort_month",
+        "customer_groups.elapsed_week",
+        "Retention %",
+        "Retention shading",
+    )
+    return p
+
+
+PAGES = [business, operations, customers]
 
 
 def generate():
